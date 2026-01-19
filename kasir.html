@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOCAH77 AFFILIATE AI</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#050505">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bocah77 AI">
+    
+    <!-- Manifest for PWA (Inlined as Data URI for maximum compatibility) -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkJPQ0FINzcgQUZGSUxJQVRFIEFJIiwKICAic2hvcnRfbmFtZSI6ICJCb2NhaDc3IEFJIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwNTA1MDUiLAogICJ0aGVtZV9jb2xvciI6ICIjZjU5ZTBiIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiaHR0cHM6Ly9jZG4taWNvbnMtcG5nLmZsYXRpY29uLmNvbS81MTIvMzM0NC8zMzQ0NTY5LnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIgogICAgfQogIF0KfQ==">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.0/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #050505; 
+        }
+
+        /* Ambient Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: #050505;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: move 25s infinite alternate ease-in-out;
+        }
+
+        .blob-1 { width: 600px; height: 600px; background: #f59e0b; top: -150px; left: -100px; }
+        .blob-2 { width: 700px; height: 700px; background: #6366f1; bottom: -200px; right: -100px; animation-duration: 30s; }
+        .blob-3 { width: 500px; height: 500px; background: #ec4899; top: 30%; right: -150px; animation-duration: 20s; }
+        .blob-4 { width: 450px; height: 450px; background: #06b6d4; bottom: 10%; left: -100px; animation-duration: 28s; }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1) rotate(0deg); }
+            to { transform: translate(150px, 150px) scale(1.2) rotate(15deg); }
+        }
+
+        .glass-card {
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Platform Button Styling */
+        .platform-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .platform-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            background: #f59e0b;
+            border-color: #f59e0b;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+            color: black;
+        }
+
+        input, select {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+        }
+
+        input:focus, select:focus {
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3) !important;
+        }
+
+        .script-display {
+            background: #ffffff;
+            color: #000;
+        }
+
+        html, body {
+            overscroll-behavior-y: contain;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12 text-slate-200">
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 pt-8 relative z-10">
+        <!-- Install PWA Button Section -->
+        <div id="installBanner" class="hidden mb-6 p-4 glass-card rounded-2xl flex items-center justify-between border-amber-500/50">
+            <div class="flex items-center gap-3">
+                <i data-lucide="smartphone" class="text-amber-500"></i>
+                <span class="text-xs font-bold uppercase tracking-widest">Instal Bocah77 di HP Kamu!</span>
+            </div>
+            <button id="btnInstall" class="bg-amber-500 text-black px-4 py-2 rounded-xl text-[10px] font-black uppercase">INSTAL</button>
+        </div>
+
+        <!-- Header -->
+        <div class="flex flex-col mb-10">
+            <div class="flex items-center gap-5 mb-6">
+                <div class="bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 p-4 rounded-3xl shadow-[0_0_30px_rgba(245,158,11,0.4)]">
+                    <i data-lucide="zap" class="text-white w-9 h-9 fill-current"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-black text-white tracking-tighter uppercase leading-none">
+                        BOCAH77 <span class="gradient-text">AFFILIATE AI</span>
+                    </h1>
+                    <p class="text-amber-500 font-bold text-[10px] md:text-sm tracking-widest mt-1">#1 SCRIPT GENERATOR PALING GACOR</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-2 md:gap-3 px-2">
+                <button onclick="togglePlatform()" class="platform-btn flex items-center gap-2 px-3 md:px-4 py-2.5 rounded-2xl font-black text-[10px] uppercase tracking-wider">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i> Akun Personal
+                </button>
+            </div>
+        </div>
+
+        <!-- Connection Panel -->
+        <div id="connectionPanel" class="hidden mb-8 glass-card rounded-3xl p-6 md:p-8 border-amber-500/20">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg font-black text-white flex items-center gap-3 italic">
+                    <i data-lucide="user-check" class="w-5 h-5 text-amber-500"></i> KONEKSI AKUN
+                </h2>
+                <button onclick="closeConnectionPanel()" class="text-white/40 hover:text-white"><i data-lucide="circle-x" class="w-6 h-6"></i></button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black uppercase text-orange-500 tracking-widest">Shopee User</label>
+                    <input type="text" id="user_shopee" placeholder="@username" class="w-full text-sm p-4 rounded-2xl outline-none">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black uppercase text-white opacity-60 tracking-widest">TikTok User</label>
+                    <input type="text" id="user_tiktok" placeholder="@username" class="w-full text-sm p-4 rounded-2xl outline-none">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black uppercase text-pink-500 tracking-widest">Instagram User</label>
+                    <input type="text" id="user_ig" placeholder="@username" class="w-full text-sm p-4 rounded-2xl outline-none">
+                </div>
+            </div>
+            <div class="mt-8">
+                <button onclick="saveUserAccounts()" class="w-full bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-black px-8 py-4 rounded-2xl shadow-xl uppercase tracking-widest">SIMPAN</button>
+            </div>
+        </div>
+
+        <!-- Main Input Form -->
+        <div class="glass-card rounded-[2.5rem] md:rounded-[3rem] p-6 md:p-10 shadow-2xl mb-12 border-white/5">
+            <div class="space-y-8">
+                <div>
+                    <label class="block text-sm font-black mb-3 flex items-center gap-2 uppercase tracking-wide">
+                        <i data-lucide="link-2" class="w-5 h-5 text-amber-500"></i> Link Produk Target
+                    </label>
+                    <input type="text" id="productLink" placeholder="Paste link produk di sini..." 
+                        class="w-full px-6 md:px-8 py-4 md:py-5 rounded-3xl outline-none text-base md:text-lg">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-xs font-black mb-3 uppercase tracking-widest opacity-60">Gaya Bahasa</label>
+                        <select id="tone" class="w-full px-6 py-4 rounded-2xl outline-none font-bold">
+                            <option value="santai, gaul, dan persuasif">Viral & Trend (TikTok Style)</option>
+                            <option value="semangat membara dan FOMO">Hard Sell & Urgency (FOMO)</option>
+                            <option value="review jujur dan edukatif">Trusted Review (Soft Sell)</option>
+                            <option value="elegan, mewah, dan eksklusif">Luxury & Premium</option>
+                            <option value="lucu, receh, dan menghibur">Comedy & Entertainment</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black mb-3 uppercase tracking-widest opacity-60">Durasi</label>
+                        <select id="length" class="w-full px-6 py-4 rounded-2xl outline-none font-bold">
+                            <option value="singkat (15-30 detik)">Singkat (15-30 detik)</option>
+                            <option value="sedang (60 detik)">Sedang (60 detik)</option>
+                            <option value="panjang (storytelling)">Panjang (Storytelling)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center gap-8 p-6 md:p-8 bg-white/5 rounded-[2rem] md:rounded-[2.5rem] border border-white/5">
+                    <div class="flex-1 w-full">
+                        <label class="block text-[10px] font-black text-amber-500 uppercase mb-4 tracking-[0.3em]">Variasi Script</label>
+                        <input type="range" id="count" min="1" max="5" value="2" class="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                        <div class="flex justify-between text-[11px] font-black text-white/40 mt-4 px-2">
+                            <span>1 VERSI</span>
+                            <span id="countVal" class="text-black bg-amber-500 px-4 py-1.5 rounded-full shadow-lg">2 VERSI</span>
+                            <span>5 VERSI</span>
+                        </div>
+                    </div>
+                    <button id="generateBtn" class="w-full md:w-auto bg-gradient-to-br from-white to-slate-300 hover:from-amber-400 hover:to-orange-500 text-black hover:text-white font-black py-5 md:py-6 px-12 md:px-16 rounded-3xl transition-all flex items-center justify-center gap-4 shadow-2xl transform active:scale-95 text-base md:text-lg uppercase italic tracking-tighter">
+                        <i data-lucide="sparkles" class="w-6 h-6 md:w-7 md:h-7"></i>
+                        GAS CUAN!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="hidden py-16 md:py-24 text-center">
+            <div class="relative inline-block mb-10">
+                <div class="absolute inset-0 bg-amber-500 blur-3xl opacity-20 animate-pulse"></div>
+                <div class="relative p-8 bg-white/5 rounded-full border border-white/10">
+                    <i data-lucide="bot" class="w-12 h-12 md:w-16 md:h-16 text-amber-500 animate-bounce"></i>
+                </div>
+            </div>
+            <p class="text-xl md:text-2xl font-black text-white tracking-widest uppercase animate-pulse">Meracik Script Viral...</p>
+        </div>
+
+        <div id="results" class="space-y-12"></div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-white text-black px-8 md:px-12 py-4 md:py-6 rounded-3xl shadow-2xl opacity-0 transition-all pointer-events-none flex items-center gap-4 z-50 whitespace-nowrap">
+        <i data-lucide="check" class="w-5 h-5 text-emerald-500"></i>
+        <span id="toastMsg" class="font-black uppercase tracking-wider text-[10px] md:text-sm">BERHASIL!</span>
+    </div>
+
+    <script>
+        const apiKey = ""; 
+        let generateBtn, countInput, countVal, resultsArea, loading;
+        let deferredPrompt;
+
+        // PWA Installation
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installBanner').classList.remove('hidden');
+        });
+
+        document.getElementById('btnInstall')?.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    document.getElementById('installBanner').classList.add('hidden');
+                }
+                deferredPrompt = null;
+            }
+        });
+
+        // Initialize App
+        function initApp() {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            generateBtn = document.getElementById('generateBtn');
+            countInput = document.getElementById('count');
+            countVal = document.getElementById('countVal');
+            resultsArea = document.getElementById('results');
+            loading = document.getElementById('loading');
+            
+            loadUserAccounts();
+            
+            if (countInput) {
+                countInput.addEventListener('input', (e) => {
+                    countVal.innerText = `${e.target.value} VERSI`;
+                });
+            }
+            if (generateBtn) generateBtn.addEventListener('click', handleGenerate);
+        }
+
+        // Gemini API Interaction
+        async function callGemini(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const backoff = [1000, 2000, 4000, 8000, 16000];
+            
+            for (let i = 0; i < backoff.length; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { 
+                                temperature: 0.8, 
+                                maxOutputTokens: 2500,
+                                responseMimeType: "application/json"
+                            }
+                        })
+                    });
+                    if (!response.ok) throw new Error('API Error');
+                    const data = await response.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (err) {
+                    if (i === backoff.length - 1) throw err;
+                    await new Promise(r => setTimeout(r, backoff[i]));
+                }
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, -20px)';
+            setTimeout(() => { 
+                toast.style.opacity = '0'; 
+                toast.style.transform = 'translate(-50%, 0)';
+            }, 2500);
+        }
+
+        function togglePlatform() { document.getElementById('connectionPanel').classList.toggle('hidden'); }
+        function closeConnectionPanel() { document.getElementById('connectionPanel').classList.add('hidden'); }
+
+        function saveUserAccounts() {
+            const data = {
+                shopee: document.getElementById('user_shopee').value,
+                tiktok: document.getElementById('user_tiktok').value,
+                ig: document.getElementById('user_ig').value
+            };
+            localStorage.setItem('bocah77_accounts', JSON.stringify(data));
+            showToast("DATA DISIMPAN!");
+            closeConnectionPanel();
+        }
+
+        function loadUserAccounts() {
+            const saved = localStorage.getItem('bocah77_accounts');
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('user_shopee').value = data.shopee || '';
+                document.getElementById('user_tiktok').value = data.tiktok || '';
+                document.getElementById('user_ig').value = data.ig || '';
+            }
+        }
+
+        window.copyToClipboard = function(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast("NASKAH DICOPY!");
+        };
+
+        window.exportToWord = function(title, skrip, deskripsi, manfaat) {
+            const header = "<html><head><meta charset='utf-8'></head><body>";
+            const footer = "</body></html>";
+            const contentHTML = `<h1>${title}</h1><p><b>Deskripsi:</b> ${deskripsi}</p><p><b>Manfaat:</b> ${manfaat}</p><hr><p>${skrip.replace(/\n/g, '<br>')}</p>`;
+            const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(header + contentHTML + footer);
+            const a = document.createElement("a");
+            a.href = source;
+            a.download = `BOCAH77_${title.replace(/\s+/g, '_')}.doc`;
+            a.click();
+            showToast("DOC TERUNDUH!");
+        };
+
+        function renderVariation(v) {
+            const card = document.createElement('div');
+            card.className = 'glass-card rounded-[2.5rem] md:rounded-[3.5rem] p-8 md:p-12 border-t-2 border-amber-500/30 shadow-2xl transition-all';
+            card.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start gap-6 mb-10">
+                    <div class="w-full">
+                        <span class="bg-amber-500 text-black text-[9px] font-black px-4 py-1 rounded-full uppercase tracking-widest mb-3 inline-block">BOCAH77 PREMIUM SCRIPT</span>
+                        <h3 class="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter leading-tight">${v.judul || 'Tanpa Judul'}</h3>
+                    </div>
+                    <div class="flex gap-4 w-full md:w-auto">
+                        <button onclick="window.copyToClipboard(\`${(v.skrip || '').replace(/`/g, '\\`').replace(/\n/g, '\\n')}\`)" class="flex-1 md:flex-none p-5 bg-white/5 hover:bg-white text-white hover:text-black rounded-3xl transition-all border border-white/10">
+                            <i data-lucide="copy" class="w-7 h-7 mx-auto"></i>
+                        </button>
+                        <button onclick="window.exportToWord('${v.judul || 'Script'}', \`${(v.skrip || '').replace(/`/g, '\\`').replace(/\n/g, '\\n')}\` , \`${(v.deskripsi_produk || '').replace(/`/g, '\\`').replace(/\n/g, '\\n')}\` , \`${(v.manfaat_produk || '').replace(/`/g, '\\`').replace(/\n/g, '\\n')}\` )" class="flex-1 md:flex-none p-5 bg-white/5 hover:bg-white text-white hover:text-black rounded-3xl transition-all border border-white/10">
+                            <i data-lucide="file-down" class="w-7 h-7 mx-auto"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-10">
+                    <div class="bg-amber-500/5 p-6 md:p-8 rounded-[2rem] border border-amber-500/10">
+                        <p class="text-[9px] font-black text-amber-500 uppercase tracking-widest mb-3">Target Marketing</p>
+                        <p class="text-white/90 text-sm leading-relaxed font-bold italic">${v.deskripsi_produk || '-'}</p>
+                    </div>
+                    <div class="bg-emerald-500/5 p-6 md:p-8 rounded-[2rem] border border-emerald-500/10">
+                        <p class="text-[9px] font-black text-emerald-500 uppercase tracking-widest mb-3">Keunggulan</p>
+                        <p class="text-white/90 text-sm whitespace-pre-line font-bold">${v.manfaat_produk || '-'}</p>
+                    </div>
+                </div>
+                <div class="script-display p-8 md:p-12 rounded-[2.5rem] md:rounded-[3rem] mb-10 relative overflow-hidden">
+                    <p class="text-[9px] font-black text-black/40 uppercase mb-6 tracking-[0.4em]">VOICE OVER SCRIPT</p>
+                    <p class="text-black whitespace-pre-line leading-tight md:leading-snug text-lg md:text-2xl font-black italic tracking-tight">${v.skrip || 'Script tidak ditemukan.'}</p>
+                </div>
+                <div class="flex items-start gap-4 md:gap-5 text-xs text-white/60 bg-white/5 p-6 md:p-8 rounded-[2rem] border border-white/10">
+                    <div class="p-3 bg-white/10 rounded-2xl shrink-0"><i data-lucide="clapperboard" class="w-5 h-5 text-white"></i></div>
+                    <div>
+                        <p class="font-black text-white uppercase text-[9px] mb-1 tracking-widest">Visual Direction</p>
+                        <p class="leading-relaxed font-medium">${v.saran_visual || 'Shoot produk dari berbagai angle.'}</p>
+                    </div>
+                </div>
+            `;
+            resultsArea.appendChild(card);
+        }
+
+        async function handleGenerate() {
+            const link = document.getElementById('productLink').value;
+            if (!link) { showToast("ISI LINK PRODUK!"); return; }
+            const tone = document.getElementById('tone').value;
+            const length = document.getElementById('length').value;
+            const count = document.getElementById('count').value;
+            const saved = localStorage.getItem('bocah77_accounts');
+            const acc = saved ? JSON.parse(saved) : {};
+
+            generateBtn.disabled = true;
+            loading.classList.remove('hidden');
+            resultsArea.innerHTML = '';
+            window.scrollTo({ top: loading.offsetTop - 100, behavior: 'smooth' });
+
+            const prompt = `Analisis produk dari link: ${link}. 
+            Buat ${count} variasi script affiliate viral Bahasa Indonesia.
+            Koneksi Akun: TikTok (${acc.tiktok || 'Bio'}), Shopee (${acc.shopee || 'Bio'}), IG (${acc.ig || 'Link di Bio'}).
+            Tone: ${tone}. Durasi: ${length}. 
+            WAJIB FORMAT JSON: [{"judul": "..", "deskripsi_produk": "..", "manfaat_produk": "..", "skrip": "..", "saran_visual": ".."}]`;
+
+            try {
+                const raw = await callGemini(prompt);
+                let cleanJson = raw.trim();
+                if (cleanJson.includes('```')) {
+                    cleanJson = cleanJson.replace(/```json\s?|```/g, '').trim();
+                }
+                
+                const variations = JSON.parse(cleanJson);
+                if (Array.isArray(variations)) variations.forEach(v => renderVariation(v));
+                else renderVariation(variations);
+
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            } catch (err) {
+                resultsArea.innerHTML = `
+                    <div class="p-12 glass-card rounded-[3rem] text-center border-red-500/20">
+                        <i data-lucide="alert-circle" class="w-12 h-12 text-red-500 mx-auto mb-4"></i>
+                        <h3 class="text-xl font-black text-white mb-2 uppercase tracking-tighter">GAGAL MERACIK</h3>
+                        <p class="text-white/60 mb-6 font-bold text-xs uppercase tracking-widest">AI Overload atau Link Bermasalah. Coba lagi bosku.</p>
+                        <button onclick="handleGenerate()" class="bg-white text-black px-10 py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest">COBA LAGI</button>
+                    </div>
+                `;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            } finally {
+                loading.classList.add('hidden');
+                generateBtn.disabled = false;
+            }
+        }
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
